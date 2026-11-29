@@ -4,21 +4,18 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Workstyle Lens Calculator</title>
-    <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
-        /* Base styles */
         body {
-            font-size: 18px;
+            font-size: 16px;
             color: #334155;
             background-color: #F8FAFC;
             font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
         }
 
-        /* Responsive styling */
         @media (max-width: 768px) {
             body {
-                font-size: 15px;
+                font-size: 14px;
             }
             h1 {
                 font-size: 1.25rem !important;
@@ -30,178 +27,275 @@
             width: 100%;
             border-collapse: collapse;
         }
-        
+
         .table-custom th {
             background-color: #1E3A8A;
             color: #FFFFFF;
-            padding: 12px;
+            padding: 10px 12px;
             text-align: center;
             vertical-align: middle;
             font-weight: 600;
             line-height: 1.3;
+            font-size: 0.9rem;
+        }
+
+        .table-custom th:first-child {
+            text-align: left;
+            min-width: 215px;
         }
 
         .table-custom td {
-            padding: 12px;
+            padding: 9px 12px;
             text-align: center;
             vertical-align: middle;
             border-bottom: 1px solid #E2E8F0;
+            font-variant-numeric: tabular-nums;
         }
 
         .table-custom tbody tr:nth-child(even) {
-            background-color: #F1F5F9;
+            background-color: #F8FAFC;
         }
 
         .table-custom tbody tr:hover {
-            background-color: #E2E8F0;
+            background-color: #EFF6FF;
         }
 
-        /* Strict A4 Landscape Print Configuration */
+        /* Primary Highlight: Power at Fitting Cross (Pupil Centre) */
+        .row-highlight {
+            background-color: #DBEAFE !important;
+            color: #1E3A8A !important;
+            font-weight: 700 !important;
+            font-size: 1.08rem !important;
+            border-top: 2px solid #1E3A8A !important;
+            border-bottom: 2px solid #1E3A8A !important;
+        }
+
+        .row-highlight td {
+            padding-top: 11px;
+            padding-bottom: 11px;
+            color: #1E3A8A !important;
+            font-weight: 700 !important;
+        }
+
+        /* Secondary Highlight: Full Near Rx */
+        .row-near {
+            background-color: #EFF6FF !important;
+            color: #1E3A8A !important;
+            font-weight: 700 !important;
+            font-size: 1.05rem !important;
+            border-top: 2px solid #2563EB !important;
+            border-bottom: 2px solid #2563EB !important;
+        }
+
+        .row-near td {
+            padding-top: 10.5px;
+            padding-bottom: 10.5px;
+            color: #1E3A8A !important;
+            font-weight: 700 !important;
+        }
+
+        /* Strict A4 Landscape Single-Page Print Configuration */
         @media print {
             @page {
                 size: A4 landscape;
-                margin: 10mm;
+                margin: 8mm 10mm;
             }
 
             body {
                 background-color: #FFFFFF !important;
                 color: #000000 !important;
-                font-size: 12px !important;
+                font-size: 11px !important;
+                padding: 0 !important;
+                margin: 0 !important;
             }
 
-            /* Hide buttons, forms, and layout constraints */
-            button, 
+            button,
             .no-print,
-            header, 
+            header,
             footer {
                 display: none !important;
             }
 
             .main-container {
                 max-width: 100% !important;
+                width: 100% !important;
                 margin: 0 !important;
                 padding: 0 !important;
                 box-shadow: none !important;
+                border: none !important;
                 background-color: transparent !important;
             }
 
             h1 {
-                font-size: 18px !important;
+                font-size: 16px !important;
                 color: #000000 !important;
-                border-bottom: 2px solid #000000 !important;
-                padding-bottom: 4px !important;
-                margin-bottom: 8px !important;
+                border-bottom: 1.5px solid #000000 !important;
+                padding-bottom: 3px !important;
+                margin-bottom: 6px !important;
+            }
+
+            .print-summary {
+                display: flex !important;
+                justify-content: space-between;
+                margin-bottom: 6px !important;
+                font-size: 11px !important;
+                border-bottom: 1px solid #CBD5E1;
+                padding-bottom: 4px;
             }
 
             .notes-block {
-                margin-bottom: 10px !important;
-                font-size: 12px !important;
+                margin-bottom: 6px !important;
+                font-size: 11px !important;
             }
 
-            /* Optimized Table Styling for Single Page Fit */
+            .table-wrapper {
+                margin-bottom: 0 !important;
+                overflow: visible !important;
+            }
+
             .table-custom {
                 width: 100% !important;
                 border-collapse: collapse !important;
-                margin-top: 5px !important;
+                page-break-inside: avoid;
             }
 
             .table-custom th {
                 background-color: #E2E8F0 !important;
                 color: #000000 !important;
-                border: 1px solid #64748B !important;
-                padding: 6px 8px !important;
-                font-size: 11px !important;
-                font-weight: bold !important;
+                border: 1px solid #475569 !important;
+                padding: 5px 6px !important;
+                font-size: 10.5px !important;
+                font-weight: 700 !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
             }
 
             .table-custom td {
-                border: 1px solid #64748B !important;
+                border: 1px solid #475569 !important;
                 color: #000000 !important;
-                padding: 6px 8px !important;
-                font-size: 11px !important;
+                padding: 4.5px 6px !important;
+                font-size: 10.5px !important;
+            }
+
+            .row-highlight {
+                background-color: #DBEAFE !important;
+                border-top: 2px solid #1E3A8A !important;
+                border-bottom: 2px solid #1E3A8A !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+
+            .row-highlight td {
+                color: #1E3A8A !important;
+                font-weight: 700 !important;
+                font-size: 11.5px !important;
+                padding-top: 5.5px !important;
+                padding-bottom: 5.5px !important;
+            }
+
+            .row-near {
+                background-color: #EFF6FF !important;
+                border-top: 2px solid #2563EB !important;
+                border-bottom: 2px solid #2563EB !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+
+            .row-near td {
+                color: #1E3A8A !important;
+                font-weight: 700 !important;
+                font-size: 11.2px !important;
+                padding-top: 5.2px !important;
+                padding-bottom: 5.2px !important;
             }
         }
     </style>
 </head>
-<body class="p-4 md:p-8">
+<body class="p-4 md:p-6">
 
-    <div class="main-container max-w-5xl mx-auto bg-white p-6 md:p-8 rounded-lg shadow-sm border border-slate-200">
+    <div class="main-container max-w-6xl mx-auto bg-white p-5 md:p-7 rounded-lg shadow-sm border border-slate-200">
         
         <!-- Header -->
-        <h1 class="text-2xl md:text-3xl font-bold text-[#1E3A8A] border-b-2 border-slate-300 pb-3 mb-6">
+        <h1 class="text-2xl md:text-3xl font-bold text-[#1E3A8A] border-b-2 border-slate-300 pb-2.5 mb-4">
             Workstyle Lens Calculator
         </h1>
 
         <!-- Instructions -->
-        <p class="text-slate-600 mb-6">
-            Enter the <strong>Distance Rx</strong> and <strong>Near ADD</strong> to calculate the powers at the fitting cross, 8mm above the fitting cross, and the Full Near Rx.
+        <p class="text-slate-600 mb-5 no-print">
+            Enter the <strong>Distance Rx (sphere power only)</strong> and <strong>Full Reading ADD</strong> to calculate the power at the <strong>fitting cross/pupil centre</strong> and the corridor powers from <strong>13mm Above</strong> down to <strong>17mm Below</strong>.
         </p>
 
         <!-- Patient & Prescription Inputs Grid -->
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6 no-print">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-5 no-print">
             
             <!-- Patient Info Section -->
             <div class="bg-slate-50 p-4 rounded-md border border-slate-200">
-                <h2 class="text-lg font-semibold text-[#1E3A8A] mb-3">📁 Patient Details</h2>
-                <div class="space-y-3">
+                <h2 class="text-base font-semibold text-[#1E3A8A] mb-2.5">📁 Patient & Order Details</h2>
+                <div class="space-y-2.5">
                     <div>
-                        <label for="patientName" class="block text-sm font-medium text-slate-700 mb-1">Patient Name / Sunix ID</label>
-                        <input type="text" id="patientName" placeholder="e.g., John Smith / #12345" 
-                            class="w-full bg-white border border-slate-300 rounded-md px-3 py-2 text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        <label for="patientName" class="block text-sm font-medium text-slate-700 mb-1">Patient Name / ID</label>
+                        <input type="text" id="patientName" placeholder="e.g., John Doe / #12345" 
+                            class="w-full bg-white border border-slate-300 rounded-md px-3 py-1.5 text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500">
                     </div>
                     <div>
-                        <label for="Notes" class="block text-sm font-medium text-slate-700 mb-1"> Notes / Instructions</label>
-                        <textarea id="Notes" rows="2" placeholder="Patient info or notes..." 
-                            class="w-full bg-white border border-slate-300 rounded-md px-3 py-2 text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+                        <label for="clinicalNotes" class="block text-sm font-medium text-slate-700 mb-1">Clinical Notes / Instructions</label>
+                        <textarea id="clinicalNotes" rows="2" placeholder="Record patient-specific info or clinical notes..." 
+                            class="w-full bg-white border border-slate-300 rounded-md px-3 py-1.5 text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
                     </div>
                 </div>
             </div>
 
-            <!-- Rx Inputs Section -->
-            <div class="bg-slate-50 p-4 rounded-md border border-slate-200">
-                <h2 class="text-lg font-semibold text-[#1E3A8A] mb-3">Enter Distance Rx & Full Reading Add</h2>
+            <!-- Rx Inputs Section (Prominent Navy & Blue Theme) -->
+            <div class="bg-[#DBEAFE] p-4 rounded-md border-2 border-[#1E3A8A] shadow-xs">
+                <h2 class="text-base font-bold text-[#1E3A8A] mb-2.5">👓 Prescription Inputs</h2>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                        <label for="distanceRx" class="block text-sm font-medium text-slate-700 mb-1">Distance Rx (Sphere)</label>
+                        <label for="distanceRx" class="block text-sm font-bold text-[#1E3A8A] mb-1">Distance Rx (Sphere)</label>
                         <input type="number" id="distanceRx" value="2.00" step="0.25" 
-                            class="w-full bg-white border border-slate-300 rounded-md px-3 py-2 text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            class="w-full bg-white border-2 border-[#1E3A8A] rounded-md px-3 py-1.5 text-[#1E3A8A] font-bold text-base focus:outline-none focus:ring-2 focus:ring-[#1E3A8A]">
                     </div>
                     <div>
-                        <label for="nearAdd" class="block text-sm font-medium text-slate-700 mb-1">Near ADD</label>
+                        <label for="nearAdd" class="block text-sm font-bold text-[#1E3A8A] mb-1">Near ADD</label>
                         <input type="number" id="nearAdd" value="2.50" step="0.25" 
-                            class="w-full bg-white border border-slate-300 rounded-md px-3 py-2 text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            class="w-full bg-white border-2 border-[#1E3A8A] rounded-md px-3 py-1.5 text-[#1E3A8A] font-bold text-base focus:outline-none focus:ring-2 focus:ring-[#1E3A8A]">
                     </div>
                 </div>
             </div>
 
         </div>
 
-        <hr class="my-6 border-slate-200">
-
-        <!-- Calculation Results Header -->
-        <div class="mb-4">
-            <h2 id="resultsTitle" class="text-xl font-bold text-[#1E3A8A]">📋 Calculation Results</h2>
-            <div id="notesDisplay" class="notes-block hidden mt-2 text-slate-700"></div>
+        <!-- Print-Only Rx Summary Bar -->
+        <div id="printSummary" class="hidden print-summary">
+            <span id="printPatientInfo"><strong>Patient:</strong> —</span>
+            <span id="printRxInfo"><strong>Distance Rx:</strong> +2.00 | <strong>Near ADD:</strong> +2.50</span>
         </div>
 
-        <!-- Dynamic Results Table -->
-        <div class="overflow-x-auto mb-6">
+        <!-- Calculation Results Header -->
+        <div class="mb-3">
+            <h2 id="resultsTitle" class="text-lg font-bold text-[#1E3A8A] no-print">📋 Calculation Results</h2>
+            <div id="notesDisplay" class="notes-block hidden mt-1.5 text-slate-700"></div>
+        </div>
+
+        <!-- Dynamic Vertical Corridor Results Table -->
+        <div class="table-wrapper overflow-x-auto mb-5">
             <table class="table-custom">
                 <thead>
                     <tr>
-                        <th class="text-left">Lens Type</th>
-                        <th>RX AT FITTING CROSS</th>
-                        <th>RX 8MM ABOVE FITTING CROSS</th>
-                        <th>Full Near Rx</th>
+                        <th>Reference Point</th>
+                        <th>Workstyle Space</th>
+                        <th>Workstyle Screen</th>
+                        <th>Workstyle Screen<br><span class="text-xs font-normal opacity-90">(Adds 2.50D &amp; Over)</span></th>
+                        <th>Workstyle Close</th>
+                        <th>Workstyle Close<br><span class="text-xs font-normal opacity-90">(Add 2.50D &amp; Over)</span></th>
                     </tr>
                 </thead>
                 <tbody id="resultsTableBody">
-                    <!-- Javascript populates calculated results here -->
+                    <!-- Populated dynamically via JavaScript -->
                 </tbody>
             </table>
         </div>
 
-        <!-- Action Buttons Layout -->
+        <!-- Action Buttons -->
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 no-print">
             <button onclick="downloadCSV()" 
                 class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2.5 px-4 rounded-md transition duration-200 text-center flex items-center justify-center gap-2">
@@ -209,173 +303,217 @@
             </button>
             <button onclick="window.print()" 
                 class="w-full bg-white hover:bg-[#1E3A8A] text-[#1E3A8A] hover:text-white border border-[#1E3A8A] font-semibold py-2.5 px-4 rounded-md transition duration-200 text-center flex items-center justify-center gap-2">
-                🖨️ Print Results
+                🖨️ Print Results (A4 Landscape)
             </button>
         </div>
 
     </div>
 
-  <!-- Application Logic -->
     <script>
-        // Helper to format values cleanly with + / - signs (e.g. +2.00 or -1.50)
         function formatRx(val) {
+            if (val === null || val === undefined || isNaN(val)) return "—";
             const num = parseFloat(val);
-            if (isNaN(num)) return "0.00";
             return (num >= 0 ? "+" : "") + num.toFixed(2);
         }
 
-        // Mathematical Lens Calculations
-        function calculateLenses(c3, c9) {
-            const results = [];
-            const fullNearRx = c3 + c9;
+        // Exact formulas matching Workstyle .xlsx ('Workstyle V+' sheet)
+        function calculateAllReferencePoints(c3, c9) {
+            const fullNear = c3 + c9; // C13
 
-            // 1. Workstyle Space (Column C)
-            const c_c3 = c3;
-            const c_c9 = c9;
-            const c_c11 = c_c9 * 0.43;
-            const c_c6 = c_c11 + c_c3;
-            const c_c22 = (c_c9 / 30 + c_c3) + (c_c9 / 15) * 2;
+            // --- 1. Workstyle Space (Column C) ---
+            const c_dist = c3;
+            const c_add = c9;
+            const c_fc = (c_add * 0.43) + c_dist;
+            const c_13a = c_dist;
+            const c_12a = (c_add / 30) + c_dist;
+            const c_10a = (c_add / 15) + c_12a;
+            const c_8a  = (c_add / 15) + c_10a;
+            const c_6a  = (c_add / 15) + c_8a;
+            const c_4a  = (c_add / 15) + c_6a;
+            const c_2b  = (c_add / 15) + c_fc;
+            const c_4b  = (c_add / 15) + c_2b;
+            const c_6b  = (c_add / 15) + c_4b;
+            const c_8b  = (c_add / 15) + c_6b;
+            const c_10b = (c_add / 15) + c_8b;
+            const c_12b = (c_add / 15) + c_10b;
+            const c_14b = (c_add / 15) + c_12b;
+            const c_16b = (c_add / 14.5) + c_14b;
+            const c_17b = fullNear;
 
-            results.push({
-                type: 'Workstyle Space',
-                fittingCross: formatRx(c_c6),
-                aboveCross: formatRx(c_c22),
-                fullNear: formatRx(fullNearRx)
-            });
+            // --- 2. Workstyle Screen (Column E) ---
+            const e_dist = c3 + (0.22 * c9);
+            const e_add = fullNear - e_dist;
+            const e_fc = (e_add * 0.43) + e_dist;
+            const e_13a = e_dist;
+            const e_12a = (e_add / 30) + e_dist;
+            const e_10a = (e_add / 15) + e_12a;
+            const e_8a  = (e_add / 15) + e_10a;
+            const e_6a  = (e_add / 15) + e_8a;
+            const e_4a  = (e_add / 15) + e_6a;
+            const e_2b  = (e_add / 15) + e_fc;
+            const e_4b  = (e_add / 15) + e_2b;
+            const e_6b  = (e_add / 15) + e_4b;
+            const e_8b  = (e_add / 15) + e_6b;
+            const e_10b = (e_add / 15) + e_8b;
+            const e_12b = (e_add / 15) + e_10b;
+            const e_14b = (e_add / 15) + e_12b;
+            const e_16b = (e_add / 15) + e_14b;
+            const e_17b = fullNear;
 
-            // 2. Workstyle Screen (Column E)
-            const e_e3 = c_c3 + (0.22 * c_c9);
-            const e_e13 = c_c3 + c_c9;
-            const e_e9 = e_e13 - e_e3;
-            const e_e6 = (e_e9 * 0.43) + e_e3;
-            const e_e22 = e_e3 + (e_e9 / 30) + (e_e9 / 15) * 2;
+            // --- 3. Workstyle Screen (Adds 2.50D & Over) (Column G) ---
+            const g_dist = c3 + 0.54;
+            const g_add = c9 - 0.54;
+            const g_fc = (g_add * 0.43) + g_dist;
+            const g_13a = g_dist;
+            const g_12a = (g_add / 30) + g_dist;
+            const g_10a = (g_add / 15) + g_12a;
+            const g_8a  = (g_add / 15) + g_10a;
+            const g_6a  = (g_add / 15) + g_8a;
+            const g_4a  = (g_add / 15) + g_6a;
+            const g_2b  = (g_add / 15) + g_fc;
+            const g_4b  = (g_add / 15) + g_2b;
+            const g_6b  = (g_add / 15) + g_4b;
+            const g_8b  = (g_add / 15) + g_6b;
+            const g_10b = (g_add / 15) + g_8b;
+            const g_12b = (g_add / 15) + g_10b;
+            const g_14b = (g_add / 15) + g_12b;
+            const g_16b = (g_add / 15) + g_14b;
+            const g_17b = fullNear;
 
-            results.push({
-                type: 'Workstyle Screen',
-                fittingCross: formatRx(e_e6),
-                aboveCross: formatRx(e_e22),
-                fullNear: formatRx(fullNearRx)
-            });
+            // --- 4. Workstyle Close (Column H) ---
+            const h_dist = c3 + (0.4 * c9);
+            const h_add = fullNear - h_dist;
+            const h_fc = h_dist + (h_add * 0.43);
+            const h_13a = null;
+            const h_12a = h_dist;
+            const h_10a = (h_add / 14) + h_dist;
+            const h_8a  = (h_add / 14) + h_10a;
+            const h_6a  = (h_add / 14) + h_8a;
+            const h_4a  = (h_add / 14) + h_6a;
+            const h_2b  = (h_add / 14) + h_fc;
+            const h_4b  = (h_add / 14) + h_2b;
+            const h_6b  = (h_fc / 14) + h_4b;
+            const h_8b  = (h_add / 14) + h_6b;
+            const h_16b = fullNear;
+            const h_17b = null;
 
-            // 3. Workstyle Screen (Adds 2.50D & Over) (Column G)
-            const g_g3 = c_c3 + 0.54;
-            const g_g9 = c_c9 - 0.54;
-            const g_g6 = (g_g9 * 0.43) + g_g3;
-            const g_g22 = g_g3 + (g_g9 / 30) + (g_g9 / 15) * 2;
+            // --- 5. Workstyle Close (Add 2.50D & Over) (Column J) ---
+            const j_dist = c3 + 1.0;
+            const j_add = c9 - 1.0;
+            const j_fc = j_dist + (j_add * 0.43);
+            const j_13a = null;
+            const j_12a = j_dist;
+            const j_10a = (j_add / 14) + j_dist;
+            const j_8a  = (j_add / 14) + j_10a;
+            const j_6a  = (j_add / 14) + j_8a;
+            const j_4a  = (j_add / 14) + j_6a;
+            const j_2b  = (j_add / 14) + j_fc;
+            const j_4b  = (j_add / 14) + j_2b;
+            const j_6b  = (j_fc / 14) + j_4b;
+            const j_8b  = (j_add / 14) + j_6b;
+            const j_16b = fullNear;
+            const j_17b = null;
 
-            results.push({
-                type: 'Workstyle Screen (Adds 2.50D & Over)',
-                fittingCross: formatRx(g_g6),
-                aboveCross: formatRx(g_g22),
-                fullNear: formatRx(fullNearRx)
-            });
-
-            // 4. Workstyle Close (Column H)
-            const h_h3 = c_c3 + (0.4 * c_c9);
-            const h_h13 = c_c3 + c_c9;
-            const h_h9 = h_h13 - h_h3;
-            const h_h6 = h_h3 + (h_h9 * 0.43);
-            const h_h22 = h_h3 + (h_h9 / 14) * 2;
-
-            results.push({
-                type: 'Workstyle Close',
-                fittingCross: formatRx(h_h6),
-                aboveCross: formatRx(h_h22),
-                fullNear: formatRx(fullNearRx)
-            });
-
-            // 5. Workstyle Close (Add 2.50D & Over) (Column J)
-            const j_j3 = c_c3 + 1.0;
-            const j_j9 = c_c9 - 1.0;
-            const j_j6 = j_j3 + (j_j9 * 0.43);
-            const j_j22 = j_j3 + (j_j9 / 14) * 2;
-
-            results.push({
-                type: 'Workstyle Close (Add 2.50D & Over)',
-                fittingCross: formatRx(j_j6),
-                aboveCross: formatRx(j_j22),
-                fullNear: formatRx(fullNearRx)
-            });
-
-            return results;
+            return [
+                { label: '13mm Above', space: c_13a, screen: e_13a, screen250: g_13a, close: h_13a, close250: j_13a },
+                { label: '12mm Above', space: c_12a, screen: e_12a, screen250: g_12a, close: h_12a, close250: j_12a },
+                { label: '8mm Above',  space: c_8a,  screen: e_8a,  screen250: g_8a,  close: h_8a,  close250: j_8a },
+                { label: '4mm Above',  space: c_4a,  screen: e_4a,  screen250: g_4a,  close: h_4a,  close250: j_4a },
+                { label: 'Power at fitting cross (pupil centre)', space: c_fc, screen: e_fc, screen250: g_fc, close: h_fc, close250: j_fc, rowClass: 'row-highlight' },
+                { label: '4mm Below',  space: c_4b,  screen: e_4b,  screen250: g_4b,  close: h_4b,  close250: j_4b },
+                { label: '8mm Below',  space: c_8b,  screen: e_8b,  screen250: g_8b,  close: h_8b,  close250: j_8b },
+                { label: '16mm Below', space: c_16b, screen: e_16b, screen250: g_16b, close: h_16b, close250: j_16b },
+                { label: '17mm Below', space: c_17b, screen: e_17b, screen250: g_17b, close: h_17b, close250: j_17b },
+                { label: 'Full Near Rx', space: fullNear, screen: fullNear, screen250: fullNear, close: fullNear, close250: fullNear, rowClass: 'row-near' }
+            ];
         }
 
-        // Main Calculation & Rendering Function
         function renderCalculator() {
             const distInput = document.getElementById('distanceRx');
             const addInput = document.getElementById('nearAdd');
             const tbody = document.getElementById('resultsTableBody');
-
             if (!distInput || !addInput || !tbody) return;
 
             const distanceRx = parseFloat(distInput.value) || 0;
             const nearAdd = parseFloat(addInput.value) || 0;
-            const patientName = document.getElementById('patientName') ? document.getElementById('patientName').value.trim() : '';
-            const clinicalNotes = document.getElementById('clinicalNotes') ? document.getElementById('clinicalNotes').value.trim() : '';
+            const patientName = document.getElementById('patientName').value.trim();
+            const clinicalNotes = document.getElementById('clinicalNotes').value.trim();
 
-            // Update Header Title
             const resultsTitle = document.getElementById('resultsTitle');
-            if (resultsTitle) {
-                resultsTitle.textContent = patientName ? `📋 Calculation Results for: ${patientName}` : '📋 Calculation Results';
-            }
+            resultsTitle.textContent = patientName
+                ? `📋 Calculation Results for: ${patientName}`
+                : '📋 Calculation Results';
 
-            // Update Clinical Notes
+            document.getElementById('printPatientInfo').innerHTML = `<strong>Patient / ID:</strong> ${patientName || 'N/A'}`;
+            document.getElementById('printRxInfo').innerHTML = `<strong>Distance Rx:</strong> ${formatRx(distanceRx)} &nbsp;|&nbsp; <strong>Near ADD:</strong> ${formatRx(nearAdd)}`;
+
             const notesDisplay = document.getElementById('notesDisplay');
-            if (notesDisplay) {
-                if (clinicalNotes) {
-                    notesDisplay.innerHTML = `<strong>Notes:</strong> ${clinicalNotes}`;
-                    notesDisplay.classList.remove('hidden');
-                } else {
-                    notesDisplay.classList.add('hidden');
-                }
+            if (clinicalNotes) {
+                notesDisplay.innerHTML = `<strong>Notes:</strong> ${clinicalNotes}`;
+                notesDisplay.classList.remove('hidden');
+            } else {
+                notesDisplay.classList.add('hidden');
             }
 
-            // Calculate & Render Rows
-            const calculatedData = calculateLenses(distanceRx, nearAdd);
+            const rows = calculateAllReferencePoints(distanceRx, nearAdd);
             tbody.innerHTML = '';
 
-            calculatedData.forEach(row => {
+            rows.forEach(r => {
                 const tr = document.createElement('tr');
+                if (r.rowClass) tr.className = r.rowClass;
                 tr.innerHTML = `
-                    <td class="font-bold text-left">${row.type}</td>
-                    <td>${row.fittingCross}</td>
-                    <td>${row.aboveCross}</td>
-                    <td>${row.fullNear}</td>
+                    <td class="font-semibold text-left">${r.label}</td>
+                    <td>${formatRx(r.space)}</td>
+                    <td>${formatRx(r.screen)}</td>
+                    <td>${formatRx(r.screen250)}</td>
+                    <td>${formatRx(r.close)}</td>
+                    <td>${formatRx(r.close250)}</td>
                 `;
                 tbody.appendChild(tr);
             });
         }
 
-        // Export Data to CSV
         function downloadCSV() {
             const distanceRx = parseFloat(document.getElementById('distanceRx').value) || 0;
             const nearAdd = parseFloat(document.getElementById('nearAdd').value) || 0;
             const patientName = document.getElementById('patientName').value.trim();
-            const calculatedData = calculateLenses(distanceRx, nearAdd);
+            const rows = calculateAllReferencePoints(distanceRx, nearAdd);
 
-            let csvRows = ['Lens Type,RX AT FITTING CROSS,RX 8MM ABOVE FITTING CROSS,Full Near Rx'];
+            const headers = [
+                'Reference Point',
+                'Workstyle Space',
+                'Workstyle Screen',
+                'Workstyle Screen (Adds 2.50D & Over)',
+                'Workstyle Close',
+                'Workstyle Close (Add 2.50D & Over)'
+            ];
+            const csvLines = [headers.join(',')];
 
-            calculatedData.forEach(row => {
-                csvRows.push(`"${row.type}",${row.fittingCross},${row.aboveCross},${row.fullNear}`);
+            rows.forEach(r => {
+                csvLines.push([
+                    `"${r.label}"`,
+                    formatRx(r.space),
+                    formatRx(r.screen),
+                    formatRx(r.screen250),
+                    formatRx(r.close),
+                    formatRx(r.close250)
+                ].join(','));
             });
 
-            const csvString = csvRows.join('\n');
-            const blob = new Blob([csvString], { type: 'text/csv;charset=utf-8;' });
+            const blob = new Blob([csvLines.join('\n')], { type: 'text/csv;charset=utf-8;' });
             const url = URL.createObjectURL(blob);
-            
             const filePrefix = patientName ? patientName.replace(/\s+/g, '_') : 'workstyle_lens';
+
             const link = document.createElement('a');
-            link.setAttribute('href', url);
-            link.setAttribute('download', `${filePrefix}_calculations.csv`);
+            link.href = url;
+            link.download = `${filePrefix}_calculations.csv`;
             document.body.appendChild(link);
             link.click();
             document.body.removeChild(link);
         }
 
-        // Initialize Event Listeners safely after DOM loads
         function initApp() {
             renderCalculator();
-
             ['distanceRx', 'nearAdd', 'patientName', 'clinicalNotes'].forEach(id => {
                 const el = document.getElementById(id);
                 if (el) {
@@ -391,3 +529,5 @@
             initApp();
         }
     </script>
+</body>
+</html>

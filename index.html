@@ -23,7 +23,7 @@
     </script>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
-
+        
         body {
             font-family: 'Inter', sans-serif;
             background-color: #F8FAFC;
@@ -88,7 +88,7 @@
 
     <!-- Main Container -->
     <main class="max-w-7xl mx-auto w-full p-4 md:p-6 lg:p-8 flex-grow">
-
+        
         <!-- Header & Prescription Input Section -->
         <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 mb-6 print-card">
             <div class="border-b border-slate-200 pb-4 mb-6">
@@ -137,7 +137,7 @@
 
         <!-- Matrix / Results Table Section -->
         <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 print-card">
-
+            
             <div class="flex items-center justify-between mb-6 pb-4 border-b border-slate-200">
                 <div>
                     <h2 class="text-lg font-bold text-primary flex items-center gap-2">
@@ -218,12 +218,24 @@
             const e_e6 = (e_e9 * 0.43) + e_e3;
             const e_e22 = e_e3 + (e_e9 / 30) + (e_e9 / 15) * 2;
 
-            // 3. Workstyle Close (Column H)
+            // 3. Workstyle Screen (Adds 2.50D & Over) (Column G)
+            const g_g3 = c3 + 0.54;
+            const g_g9 = c9 - 0.54;
+            const g_g6 = (g_g9 * 0.43) + g_g3;
+            const g_g22 = g_g3 + (g_g9 / 30) + (g_g9 / 15) * 2;
+
+            // 4. Workstyle Close (Column H)
             const h_h3 = c3 + (0.4 * c9);
             const h_h13 = c3 + c9;
             const h_h9 = h_h13 - h_h3;
             const h_h6 = h_h3 + (h_h9 * 0.43);
             const h_h22 = h_h3 + (h_h9 / 14) * 2;
+
+            // 5. Workstyle Close (Add 2.50D & Over) (Column J)
+            const j_j3 = c3 + 1.0;
+            const j_j9 = c9 - 1.0;
+            const j_j6 = j_j3 + (j_j9 * 0.43);
+            const j_j22 = j_j3 + (j_j9 / 14) * 2;
 
             return [
                 {
@@ -239,9 +251,21 @@
                     near: formatNumber(fullNearRx)
                 },
                 {
+                    name: "Workstyle Screen (Adds 2.50D & Over)",
+                    fc: formatNumber(g_g6),
+                    above: formatNumber(g_g22),
+                    near: formatNumber(fullNearRx)
+                },
+                {
                     name: "Workstyle Close",
                     fc: formatNumber(h_h6),
                     above: formatNumber(h_h22),
+                    near: formatNumber(fullNearRx)
+                },
+                {
+                    name: "Workstyle Close (Add 2.50D & Over)",
+                    fc: formatNumber(j_j6),
+                    above: formatNumber(j_j22),
                     near: formatNumber(fullNearRx)
                 }
             ];
@@ -292,7 +316,7 @@
             const distanceRx = parseFloat(document.getElementById('distanceRx').value) || 0;
             const nearAdd = parseFloat(document.getElementById('nearAdd').value) || 0;
             const patientName = document.getElementById('patientName').value.trim();
-
+            
             const results = calculateLenses(distanceRx, nearAdd);
             let csvContent = "data:text/csv;charset=utf-8,Lens Type,RX AT FITTING CROSS,RX 8MM ABOVE FITTING CROSS,Full Near Rx\n";
 

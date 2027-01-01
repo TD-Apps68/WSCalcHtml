@@ -1,3 +1,4 @@
+Updated WS Calc 1-1-2027
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -41,7 +42,7 @@
 
         .table-custom th:first-child {
             text-align: left;
-            min-width: 155px;
+            min-width: 215px;
         }
 
         .table-custom td {
@@ -60,18 +61,38 @@
             background-color: #EFF6FF;
         }
 
-        /* Highlight key anchor rows */
+        /* Primary Highlight: Power at Fitting Cross (Pupil Centre) */
         .row-highlight {
-            background-color: #EFF6FF !important;
-            font-weight: 600;
-            border-top: 1.5px solid #93C5FD;
-            border-bottom: 1.5px solid #93C5FD !important;
+            background-color: #DBEAFE !important;
+            color: #1E3A8A !important;
+            font-weight: 700 !important;
+            font-size: 1.08rem !important;
+            border-top: 2px solid #1E3A8A !important;
+            border-bottom: 2px solid #1E3A8A !important;
         }
 
+        .row-highlight td {
+            padding-top: 11px;
+            padding-bottom: 11px;
+            color: #1E3A8A !important;
+            font-weight: 700 !important;
+        }
+
+        /* Secondary Highlight: Full Near Rx */
         .row-near {
-            background-color: #F1F5F9 !important;
-            font-weight: 700;
-            border-top: 2px solid #94A3B8;
+            background-color: #EFF6FF !important;
+            color: #1E3A8A !important;
+            font-weight: 700 !important;
+            font-size: 1.05rem !important;
+            border-top: 2px solid #2563EB !important;
+            border-bottom: 2px solid #2563EB !important;
+        }
+
+        .row-near td {
+            padding-top: 10.5px;
+            padding-bottom: 10.5px;
+            color: #1E3A8A !important;
+            font-weight: 700 !important;
         }
 
         /* Strict A4 Landscape Single-Page Print Configuration */
@@ -158,15 +179,35 @@
             }
 
             .row-highlight {
-                background-color: #F1F5F9 !important;
+                background-color: #DBEAFE !important;
+                border-top: 2px solid #1E3A8A !important;
+                border-bottom: 2px solid #1E3A8A !important;
                 -webkit-print-color-adjust: exact;
                 print-color-adjust: exact;
             }
 
+            .row-highlight td {
+                color: #1E3A8A !important;
+                font-weight: 700 !important;
+                font-size: 11.5px !important;
+                padding-top: 5.5px !important;
+                padding-bottom: 5.5px !important;
+            }
+
             .row-near {
-                background-color: #E2E8F0 !important;
+                background-color: #EFF6FF !important;
+                border-top: 2px solid #2563EB !important;
+                border-bottom: 2px solid #2563EB !important;
                 -webkit-print-color-adjust: exact;
                 print-color-adjust: exact;
+            }
+
+            .row-near td {
+                color: #1E3A8A !important;
+                font-weight: 700 !important;
+                font-size: 11.2px !important;
+                padding-top: 5.2px !important;
+                padding-bottom: 5.2px !important;
             }
         }
     </style>
@@ -182,7 +223,7 @@
 
         <!-- Instructions -->
         <p class="text-slate-600 mb-5 no-print">
-            Enter the <strong>Distance Rx</strong> and <strong>Near ADD</strong> to calculate the vertical corridor powers from <strong>13mm Above</strong> down to <strong>17mm Below</strong> the fitting cross and the <strong>Full Near Rx</strong>.
+            Enter the <strong>Distance Rx (sphere power only)</strong> and <strong>Full Reading ADD</strong> to calculate the power at the <strong>fitting cross/pupil centre</strong> and the corridor powers from <strong>13mm Above Pupil </strong> down to <strong>17mm Below Pupil</strong>.
         </p>
 
         <!-- Patient & Prescription Inputs Grid -->
@@ -205,19 +246,19 @@
                 </div>
             </div>
 
-            <!-- Rx Inputs Section -->
-            <div class="bg-slate-50 p-4 rounded-md border border-slate-200">
-                <h2 class="text-base font-semibold text-[#1E3A8A] mb-2.5">👓 Prescription Inputs</h2>
+            <!-- Rx Inputs Section (Prominent Navy & Blue Theme) -->
+            <div class="bg-[#DBEAFE] p-4 rounded-md border-2 border-[#1E3A8A] shadow-xs">
+                <h2 class="text-base font-bold text-[#1E3A8A] mb-2.5">👓 Prescription Inputs</h2>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                        <label for="distanceRx" class="block text-sm font-medium text-slate-700 mb-1">Distance Rx (Sphere)</label>
+                        <label for="distanceRx" class="block text-sm font-bold text-[#1E3A8A] mb-1">Distance Rx (Sphere)</label>
                         <input type="number" id="distanceRx" value="2.00" step="0.25" 
-                            class="w-full bg-white border border-slate-300 rounded-md px-3 py-1.5 text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            class="w-full bg-white border-2 border-[#1E3A8A] rounded-md px-3 py-1.5 text-[#1E3A8A] font-bold text-base focus:outline-none focus:ring-2 focus:ring-[#1E3A8A]">
                     </div>
                     <div>
-                        <label for="nearAdd" class="block text-sm font-medium text-slate-700 mb-1">Near ADD</label>
+                        <label for="nearAdd" class="block text-sm font-bold text-[#1E3A8A] mb-1">Near ADD</label>
                         <input type="number" id="nearAdd" value="2.50" step="0.25" 
-                            class="w-full bg-white border border-slate-300 rounded-md px-3 py-1.5 text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            class="w-full bg-white border-2 border-[#1E3A8A] rounded-md px-3 py-1.5 text-[#1E3A8A] font-bold text-base focus:outline-none focus:ring-2 focus:ring-[#1E3A8A]">
                     </div>
                 </div>
             </div>
@@ -244,9 +285,7 @@
                         <th>Reference Point</th>
                         <th>Workstyle Space</th>
                         <th>Workstyle Screen</th>
-                        <th>Workstyle Screen<br><span class="text-xs font-normal opacity-90">(Adds 2.50D &amp; Over)</span></th>
                         <th>Workstyle Close</th>
-                        <th>Workstyle Close<br><span class="text-xs font-normal opacity-90">(Add 2.50D &amp; Over)</span></th>
                     </tr>
                 </thead>
                 <tbody id="resultsTableBody">
@@ -255,12 +294,8 @@
             </table>
         </div>
 
-        <!-- Action Buttons -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 no-print">
-            <button onclick="downloadCSV()" 
-                class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2.5 px-4 rounded-md transition duration-200 text-center flex items-center justify-center gap-2">
-                📥 Download Results as CSV
-            </button>
+        <!-- Action Button -->
+        <div class="no-print">
             <button onclick="window.print()" 
                 class="w-full bg-white hover:bg-[#1E3A8A] text-[#1E3A8A] hover:text-white border border-[#1E3A8A] font-semibold py-2.5 px-4 rounded-md transition duration-200 text-center flex items-center justify-center gap-2">
                 🖨️ Print Results (A4 Landscape)
@@ -320,31 +355,11 @@
             const e_16b = (e_add / 15) + e_14b;
             const e_17b = fullNear;
 
-            // --- 3. Workstyle Screen (Adds 2.50D & Over) (Column G) ---
-            const g_dist = c3 + 0.54;
-            const g_add = c9 - 0.54;
-            const g_fc = (g_add * 0.43) + g_dist;
-            const g_13a = g_dist;
-            const g_12a = (g_add / 30) + g_dist;
-            const g_10a = (g_add / 15) + g_12a;
-            const g_8a  = (g_add / 15) + g_10a;
-            const g_6a  = (g_add / 15) + g_8a;
-            const g_4a  = (g_add / 15) + g_6a;
-            const g_2b  = (g_add / 15) + g_fc;
-            const g_4b  = (g_add / 15) + g_2b;
-            const g_6b  = (g_add / 15) + g_4b;
-            const g_8b  = (g_add / 15) + g_6b;
-            const g_10b = (g_add / 15) + g_8b;
-            const g_12b = (g_add / 15) + g_10b;
-            const g_14b = (g_add / 15) + g_12b;
-            const g_16b = (g_add / 15) + g_14b;
-            const g_17b = fullNear;
-
-            // --- 4. Workstyle Close (Column H) ---
+            // --- 3. Workstyle Close (Column H) ---
             const h_dist = c3 + (0.4 * c9);
             const h_add = fullNear - h_dist;
             const h_fc = h_dist + (h_add * 0.43);
-            const h_13a = null; // Blank in Workstyle V+ sheet
+            const h_13a = null;
             const h_12a = h_dist;
             const h_10a = (h_add / 14) + h_dist;
             const h_8a  = (h_add / 14) + h_10a;
@@ -352,39 +367,22 @@
             const h_4a  = (h_add / 14) + h_6a;
             const h_2b  = (h_add / 14) + h_fc;
             const h_4b  = (h_add / 14) + h_2b;
-            const h_6b  = (h_fc / 14) + h_4b; // Exact sheet formula: =H6/14+H28
+            const h_6b  = (h_fc / 14) + h_4b;
             const h_8b  = (h_add / 14) + h_6b;
             const h_16b = fullNear;
-            const h_17b = null; // Blank in Workstyle V+ sheet
-
-            // --- 5. Workstyle Close (Add 2.50D & Over) (Column J) ---
-            const j_dist = c3 + 1.0;
-            const j_add = c9 - 1.0;
-            const j_fc = j_dist + (j_add * 0.43);
-            const j_13a = null; // Blank in Workstyle V+ sheet
-            const j_12a = j_dist;
-            const j_10a = (j_add / 14) + j_dist;
-            const j_8a  = (j_add / 14) + j_10a;
-            const j_6a  = (j_add / 14) + j_8a;
-            const j_4a  = (j_add / 14) + j_6a;
-            const j_2b  = (j_add / 14) + j_fc;
-            const j_4b  = (j_add / 14) + j_2b;
-            const j_6b  = (j_fc / 14) + j_4b; // Exact sheet formula: =J6/14+J28
-            const j_8b  = (j_add / 14) + j_6b;
-            const j_16b = fullNear;
-            const j_17b = null; // Blank in Workstyle V+ sheet
+            const h_17b = null;
 
             return [
-                { label: '13mm Above', space: c_13a, screen: e_13a, screen250: g_13a, close: h_13a, close250: j_13a },
-                { label: '12mm Above', space: c_12a, screen: e_12a, screen250: g_12a, close: h_12a, close250: j_12a },
-                { label: '8mm Above',  space: c_8a,  screen: e_8a,  screen250: g_8a,  close: h_8a,  close250: j_8a },
-                { label: '4mm Above',  space: c_4a,  screen: e_4a,  screen250: g_4a,  close: h_4a,  close250: j_4a },
-                { label: 'Fitting Cross', space: c_fc, screen: e_fc, screen250: g_fc, close: h_fc, close250: j_fc, rowClass: 'row-highlight' },
-                { label: '4mm Below',  space: c_4b,  screen: e_4b,  screen250: g_4b,  close: h_4b,  close250: j_4b },
-                { label: '8mm Below',  space: c_8b,  screen: e_8b,  screen250: g_8b,  close: h_8b,  close250: j_8b },
-                { label: '16mm Below', space: c_16b, screen: e_16b, screen250: g_16b, close: h_16b, close250: j_16b },
-                { label: '17mm Below', space: c_17b, screen: e_17b, screen250: g_17b, close: h_17b, close250: j_17b },
-                { label: 'Full Near Rx', space: fullNear, screen: fullNear, screen250: fullNear, close: fullNear, close250: fullNear, rowClass: 'row-near' }
+                { label: '13mm Above', space: c_13a, screen: e_13a, close: h_13a },
+                { label: '12mm Above', space: c_12a, screen: e_12a, close: h_12a },
+                { label: '8mm Above',  space: c_8a,  screen: e_8a,  close: h_8a },
+                { label: '4mm Above',  space: c_4a,  screen: e_4a,  close: h_4a },
+                { label: 'Power at fitting cross (pupil centre)', space: c_fc, screen: e_fc, close: h_fc, rowClass: 'row-highlight' },
+                { label: '4mm Below',  space: c_4b,  screen: e_4b,  close: h_4b },
+                { label: '8mm Below',  space: c_8b,  screen: e_8b,  close: h_8b },
+                { label: '16mm Below', space: c_16b, screen: e_16b, close: h_16b },
+                { label: '17mm Below', space: c_17b, screen: e_17b, close: h_17b },
+                { label: 'Full Near Rx', space: fullNear, screen: fullNear, close: fullNear, rowClass: 'row-near' }
             ];
         }
 
@@ -399,7 +397,6 @@
             const patientName = document.getElementById('patientName').value.trim();
             const clinicalNotes = document.getElementById('clinicalNotes').value.trim();
 
-            // Update screen title & print summary
             const resultsTitle = document.getElementById('resultsTitle');
             resultsTitle.textContent = patientName
                 ? `📋 Calculation Results for: ${patientName}`
@@ -408,7 +405,6 @@
             document.getElementById('printPatientInfo').innerHTML = `<strong>Patient / ID:</strong> ${patientName || 'N/A'}`;
             document.getElementById('printRxInfo').innerHTML = `<strong>Distance Rx:</strong> ${formatRx(distanceRx)} &nbsp;|&nbsp; <strong>Near ADD:</strong> ${formatRx(nearAdd)}`;
 
-            // Update notes display
             const notesDisplay = document.getElementById('notesDisplay');
             if (clinicalNotes) {
                 notesDisplay.innerHTML = `<strong>Notes:</strong> ${clinicalNotes}`;
@@ -427,51 +423,10 @@
                     <td class="font-semibold text-left">${r.label}</td>
                     <td>${formatRx(r.space)}</td>
                     <td>${formatRx(r.screen)}</td>
-                    <td>${formatRx(r.screen250)}</td>
                     <td>${formatRx(r.close)}</td>
-                    <td>${formatRx(r.close250)}</td>
                 `;
                 tbody.appendChild(tr);
             });
-        }
-
-        function downloadCSV() {
-            const distanceRx = parseFloat(document.getElementById('distanceRx').value) || 0;
-            const nearAdd = parseFloat(document.getElementById('nearAdd').value) || 0;
-            const patientName = document.getElementById('patientName').value.trim();
-            const rows = calculateAllReferencePoints(distanceRx, nearAdd);
-
-            const headers = [
-                'Reference Point',
-                'Workstyle Space',
-                'Workstyle Screen',
-                'Workstyle Screen (Adds 2.50D & Over)',
-                'Workstyle Close',
-                'Workstyle Close (Add 2.50D & Over)'
-            ];
-            const csvLines = [headers.join(',')];
-
-            rows.forEach(r => {
-                csvLines.push([
-                    `"${r.label}"`,
-                    formatRx(r.space),
-                    formatRx(r.screen),
-                    formatRx(r.screen250),
-                    formatRx(r.close),
-                    formatRx(r.close250)
-                ].join(','));
-            });
-
-            const blob = new Blob([csvLines.join('\n')], { type: 'text/csv;charset=utf-8;' });
-            const url = URL.createObjectURL(blob);
-            const filePrefix = patientName ? patientName.replace(/\s+/g, '_') : 'workstyle_lens';
-
-            const link = document.createElement('a');
-            link.href = url;
-            link.download = `${filePrefix}_calculations.csv`;
-            document.body.appendChild(link);
-            link.click();
-            document.body.removeChild(link);
         }
 
         function initApp() {
